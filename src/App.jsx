@@ -1,13 +1,21 @@
-import  React from 'react'
+import  React, { Fragment } from 'react'
 import "./index.css";
+import { Routes,Route } from 'react-router-dom';
+import ProductListPage from './pages/ProductList';
+import ProductDetailsPage from './pages/ProductDetails';
+import CartListPage from './pages/CartList';
 
 function App() {
 
   return (
 
-     <h1 className='text-red-800'>react ja</h1>
-    
-
+    <Fragment>
+      <Routes>
+       <Route path='/product-list' element={<ProductListPage/>} />
+       <Route path='/product-details' element={<ProductDetailsPage/>} />
+       <Route path='/cart-list' element={<CartListPage/>} />
+      </Routes>
+    </Fragment>
   )
 }
 
