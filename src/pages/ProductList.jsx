@@ -17,10 +17,10 @@ const ProductListPage = () => {
                 </h2>
             </div>
 
-            <div className='grid grid-cols-2 gap-5 mt-10 lg:mt-16 lg:gap-8 lg:grid-cols-4'>
+            <div   className='grid grid-cols-2 gap-5 mt-10 lg:mt-16 lg:gap-8 lg:grid-cols-4'>
                 {
                     listOfProducts && listOfProducts.length >0  ?
-                    listOfProducts.map((singleProductTitle) => <ProductTitle singleProductTitle={singleProductTitle}/>) : <h3> Not Product Found</h3>
+                    listOfProducts.map((singleProductTitle) => <ProductTitle key={singleProductTitle.id} singleProductTitle={singleProductTitle}/>) : <h3> Not Product Found</h3>
                 }
             </div>
         </div>

@@ -13,6 +13,7 @@ export const ShopingCartContext = createContext(null);
 function ShopingCartProvider({ children }) {
   const [loading, setLoading] = useState(false);
   const [listOfProducts, setListOfProducts] = useState([]);
+  const [ProductDetails,setProductDetails] = useState(null);
 
   async function fetchListOfProducts() {
     // setLoading(true);
@@ -35,7 +36,11 @@ function ShopingCartProvider({ children }) {
     <ShopingCartContext.Provider
       value={{
       
-        listOfProducts
+        listOfProducts,
+        loading,
+        setLoading,
+        ProductDetails,
+        setProductDetails,
       }}
     >
       {children}

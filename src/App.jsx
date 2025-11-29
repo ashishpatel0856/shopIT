@@ -12,7 +12,7 @@ function App() {
     <Fragment>
       <Routes>
        <Route path='/product-list' element={<ProductListPage/>} />
-       <Route path='/product-details' element={<ProductDetailsPage/>} />
+       <Route path='/product-details/:id' element={<ProductDetailsPage/>} />
        <Route path='/cart-list' element={<CartListPage/>} />
       </Routes>
     </Fragment>
