@@ -1,4 +1,5 @@
 import React, { createContext, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom';
 
 // create the context
 // provide the state to context
@@ -15,6 +16,8 @@ function ShopingCartProvider({ children }) {
   const [listOfProducts, setListOfProducts] = useState([]);
   const [ProductDetails,setProductDetails] = useState(null);
   const [cartItems,setCartItems] = useState([]);
+  const navigate = useNavigate();
+
 
   async function fetchListOfProducts() {
     // setLoading(true);
@@ -60,6 +63,30 @@ function handleAddToCart(getProductDetails) {
 
 
 
+ function handleRemoveFromCart(getProductDetails, isFullyRemoveFromCart) {
+    let cpyExistingCartItems = [...cartItems];
+    const findIndexOfCurrentCartItem = cpyExistingCartItems.findIndex(
+      (item) => item.id === getProductDetails.id
+    );
+
+    if (isFullyRemoveFromCart) {
+      cpyExistingCartItems.splice(findIndexOfCurrentCartItem, 1);
+    } else {
+      cpyExistingCartItems[findIndexOfCurrentCartItem] = {
+        ...cpyExistingCartItems[findIndexOfCurrentCartItem],
+        quantity: cpyExistingCartItems[findIndexOfCurrentCartItem].quantity - 1,
+        totalPrice:
+          (cpyExistingCartItems[findIndexOfCurrentCartItem].quantity - 1) *
+          cpyExistingCartItems[findIndexOfCurrentCartItem].price,
+      };
+    }
+
+    localStorage.setItem("cartItems", JSON.stringify(cpyExistingCartItems));
+    setCartItems(cpyExistingCartItems);
+  }
+
+
+
   useEffect(() => {
     fetchListOfProducts();
   }, []);
@@ -77,6 +104,7 @@ function handleAddToCart(getProductDetails) {
         setProductDetails,
         handleAddToCart,
         cartItems,
+        handleRemoveFromCart,
        
       }}
     >

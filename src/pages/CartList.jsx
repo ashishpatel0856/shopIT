@@ -1,5 +1,7 @@
 import React, { useContext } from 'react'
 import { ShopingCartContext } from '../cotext/ShopingCartContext'
+import CartTile from './cartTile';
+
 
 const CartListPage = () => {
 
@@ -11,7 +13,13 @@ const CartListPage = () => {
 
       <div className='grid md:grid-cols-3 gap-8 mt-12'>
         <div className='md:col-span-2 space-y-4'>
-
+          {
+            cartItems?.length ?
+            cartItems.map((
+              <CartTile singleCartItem ={singleCartItem}/>
+            ))
+            : <h1>No items available in cart! please add the items</h1>
+          }
         </div>
 
         <div className='bg-gray-100 rounded-sm p-4 h-max'>
@@ -23,9 +31,12 @@ const CartListPage = () => {
             </p>
           </ul>
 
-          <div className='mt-5 space-y-2 gap-2'>
-            <button className='text-sm px-4 py3 bg-black text-white font-extrabold'>CheckOut</button>
-            <button  className='text-sm px-4 py3 bg-black text-white font-extrabold'>Continue Shopping</button>
+          <div className='rounded-2xl mt-5 space-x-2 gap-2'>
+            <button  disabled={cartItems.length === 0}
+             className='disabled:opacity-60 rounded-sm text-sm px-4 py-3 bg-black text-white font-extrabold'>CheckOut</button>
+
+            <button  onClick={() => navigate("/product-list")}
+            className='rounded-sm text-sm px-4 py-3 bg-black text-white font-extrabold'>Continue Shopping</button>
           </div>
         </div>
       </div>
